@@ -1,28 +1,13 @@
-import os
-
-ENTRY = (
-    "Orange-Patchouli Home Perfume (inspired-by, not a copy). In a clean 10 ml "
-    "vial on a 0.01 g scale, add the base first: patchouli oil 0.84 g (28%), "
-    "vanilla oleoresin 0.42 g (14%), vetiver 0.27 g (9%), white-musk fragrance "
-    "oil 0.27 g (9%). Heart: rose absolute 10% 0.45 g (15%), jasmine absolute "
-    "10% 0.30 g (10%), lychee fragrance oil 0.15 g (5%). Top last: bergamot "
-    "0.18 g (6%), sweet orange 0.12 g (4%). Total 3.00 g = 100%. Swirl, rest "
-    "48 hours in the dark, then stir into 17 ml perfumer's alcohol (15% "
-    "strength), rest 7 days, shaking daily. Wear: orange-bergamot sparkle "
-    "0-15 min, rose-jasmine-lychee 1-3 h, patchouli-vanilla-musk 6-8 h. "
-    "Too sharp? Add 0.15 g vanilla. Too sweet? Add 0.10 g vetiver. "
-    "Label it with the date. Patch-test first; keep off broken skin."
-)
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    os.chmod(path, 0o644)
-
-
-if __name__ == "__main__":
-    main()
+from os import environ
+from pathlib import Path
+text = """Orange Rose, Patchouli Spine — 10 ml inspired-by spray
+Weigh 2.00 g concentrate (0.01 g scale; 1 drop ≈0.04 g), %/grams:
+Base first: patchouli 18/.36, white musk 14/.28, vanilla 8/.16, vetiver 6/.12.
+Heart: May rose 16/.32, jasmine 12/.24, lychee 6/.12.
+Top last: Sicilian orange 12/.24, bergamot 8/.16. Total 100%/2.00 g.
+Cap in glass, rest dark 48 h; add 8 ml perfumer's alcohol (20%), rest 7 days, shake daily. Patch-test 24 h on inner elbow; avoid eyes, broken skin, flame; obey each oil's IFRA/SDS leave-on limit.
+Wear: citrus sparkle 0–20 min, rose-jasmine-lychee 20 min–3 h, patchouli-musk-vanilla trail 3–8 h.
+Fix: sharp +vanilla .04 g; sweet +vetiver .04 g; fades +musk .08 g, rest 3 days; earthy +orange .08 g. Label date/batch, use in 6 months. Oils: Eden Botanicals."""
+out = Path(environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+out.mkdir(parents=True, exist_ok=True)
+(out / "entry.txt").write_text(text, encoding="utf-8")
